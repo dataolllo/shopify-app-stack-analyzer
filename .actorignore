@@ -1,0 +1,7 @@
+.git
+node_modules
+dist
+storage
+apify_storage
+.DS_Store
+*.log

@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Shopify Store & App-Stack Analyzer Output",
+  "properties": {
+    "stores": {
+      "type": "string",
+      "title": "Analyzed Stores (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "report": {
+      "type": "string",
+      "title": "Run Summary Report (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT"
+    }
+  }
+}

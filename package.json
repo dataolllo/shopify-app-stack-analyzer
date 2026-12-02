@@ -1,0 +1,23 @@
+{
+  "name": "shopify-app-stack-analyzer",
+  "version": "1.0.0",
+  "description": "Verify Shopify stores and extract catalog size, pricing distribution, active discounts, theme metadata, 165+ installed third-party Shopify apps, and public contact/social links via fast pure HTTP.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/src/main.js",
+    "start:dev": "tsx src/main.ts",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "apify": "^3.4.0",
+    "cheerio": "^1.0.0",
+    "got-scraping": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

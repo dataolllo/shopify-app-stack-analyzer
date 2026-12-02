@@ -1,0 +1,115 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "domain",
+      "isShopify",
+      "storeName",
+      "currency",
+      "themeName",
+      "catalogAccessStatus",
+      "estimatedSkuCount",
+      "minPrice",
+      "medianPrice",
+      "maxPrice",
+      "hasActiveDiscounts",
+      "installedApps",
+      "socialLinks",
+      "contactPageUrl",
+      "publicEmail",
+      "scrapedAt"
+    ],
+    "properties": {
+      "domain": { "type": "string" },
+      "isShopify": { "type": "boolean" },
+      "storeName": { "type": ["string", "null"] },
+      "currency": { "type": ["string", "null"] },
+      "themeName": { "type": ["string", "null"] },
+      "catalogAccessStatus": {
+        "type": "string",
+        "enum": ["products_json", "sitemap_fallback", "blocked", "not_shopify", "fetch_error"]
+      },
+      "estimatedSkuCount": { "type": ["integer", "null"] },
+      "minPrice": { "type": ["number", "null"] },
+      "medianPrice": { "type": ["number", "null"] },
+      "maxPrice": { "type": ["number", "null"] },
+      "hasActiveDiscounts": { "type": "boolean" },
+      "installedApps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name", "category", "confidence"],
+          "properties": {
+            "name": { "type": "string" },
+            "category": { "type": "string" },
+            "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+          }
+        }
+      },
+      "socialLinks": {
+        "type": "object",
+        "properties": {
+          "instagram": { "type": "string" },
+          "facebook": { "type": "string" },
+          "tiktok": { "type": "string" },
+          "twitter": { "type": "string" },
+          "youtube": { "type": "string" },
+          "pinterest": { "type": "string" },
+          "linkedin": { "type": "string" }
+        }
+      },
+      "contactPageUrl": { "type": ["string", "null"] },
+      "publicEmail": { "type": ["string", "null"] },
+      "scrapedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Analyzed Shopify Stores",
+      "transformation": {
+        "fields": [
+          "domain",
+          "isShopify",
+          "storeName",
+          "currency",
+          "themeName",
+          "catalogAccessStatus",
+          "estimatedSkuCount",
+          "minPrice",
+          "medianPrice",
+          "maxPrice",
+          "hasActiveDiscounts",
+          "installedApps",
+          "publicEmail",
+          "contactPageUrl",
+          "socialLinks",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "isShopify": { "label": "Shopify?", "format": "boolean" },
+          "storeName": { "label": "Store Name", "format": "text" },
+          "currency": { "label": "Currency", "format": "text" },
+          "themeName": { "label": "Theme", "format": "text" },
+          "catalogAccessStatus": { "label": "Catalog Status", "format": "text" },
+          "estimatedSkuCount": { "label": "Est. SKUs", "format": "number" },
+          "minPrice": { "label": "Min Price", "format": "number" },
+          "medianPrice": { "label": "Median Price", "format": "number" },
+          "maxPrice": { "label": "Max Price", "format": "number" },
+          "hasActiveDiscounts": { "label": "Discounts?", "format": "boolean" },
+          "installedApps": { "label": "Installed Apps", "format": "array" },
+          "publicEmail": { "label": "Public Email", "format": "text" },
+          "contactPageUrl": { "label": "Contact URL", "format": "link" },
+          "socialLinks": { "label": "Social Links", "format": "object" },
+          "scrapedAt": { "label": "Scraped At", "format": "date" }
+        }
+      }
+    }
+  }
+}

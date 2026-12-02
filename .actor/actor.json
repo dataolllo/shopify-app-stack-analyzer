@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-app-stack-analyzer",
+  "title": "Shopify Store & App-Stack Analyzer",
+  "description": "Verify whether e-commerce domains run on Shopify and enrich each store with catalog size, pricing distribution, active discount signals, theme metadata, 165+ detected third-party apps, and verified public contact/social links via fast pure HTTP.",
+  "version": "1.0",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultRunOptions": {
+    "build": "latest",
+    "memoryMbytes": 512,
+    "timeoutSecs": 300,
+    "restartOnError": false
+  }
+}

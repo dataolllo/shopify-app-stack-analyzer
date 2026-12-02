@@ -1,0 +1,86 @@
+{
+  "title": "Shopify Store & App-Stack Analyzer",
+  "description": "Accept a list of e-commerce domains or URLs, verify Shopify usage, and extract catalog metrics, pricing distribution, installed third-party apps, theme metadata, and verified public contact/social links via fast pure HTTP.",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": ["storeUrls"],
+  "properties": {
+    "storeUrls": {
+      "sectionCaption": "1. Target Stores",
+      "sectionDescription": "Provide e-commerce domains or store URLs to verify and enrich (e.g. 'allbirds.com', 'https://www.gymshark.com').",
+      "title": "Store URLs or domains",
+      "type": "array",
+      "description": "List of e-commerce domains or URLs to inspect. Bare domains, www subdomains, and full HTTPS URLs are normalized and deduplicated automatically.",
+      "editor": "stringList",
+      "prefill": [
+        "allbirds.com",
+        "gymshark.com",
+        "stripe.com"
+      ]
+    },
+    "maxProductsToSample": {
+      "sectionCaption": "2. Catalog & Enrichment Controls",
+      "sectionDescription": "Configure product catalog sampling depth, third-party app fingerprinting, and contact/social extraction.",
+      "title": "Max products to sample",
+      "type": "integer",
+      "description": "Maximum number of products to sample via /products.json (paginated in batches of 250). When a store exceeds this cap or blocks /products.json, sitemap and collection metadata are used to estimate total SKU count.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 2500,
+      "default": 250,
+      "prefill": 250
+    },
+    "detectInstalledApps": {
+      "title": "Detect installed Shopify apps",
+      "type": "boolean",
+      "description": "Fingerprint 165+ third-party Shopify apps (Klaviyo, Recharge, Gorgias, Yotpo, Judge.me, Loox, Triple Whale, Attentive, etc.) from scripts, meta tags, cookies, and DOM markers.",
+      "editor": "checkbox",
+      "default": true,
+      "prefill": true
+    },
+    "extractContactLinks": {
+      "title": "Extract contact & social links",
+      "type": "boolean",
+      "description": "Extract verified social profile links, contact page URL, and public contact email (with a lightweight fallback fetch to the store's contact page if no email is shown on the homepage).",
+      "editor": "checkbox",
+      "default": true,
+      "prefill": true
+    },
+    "maxConcurrency": {
+      "sectionCaption": "3. HTTP & Reliability Settings",
+      "sectionDescription": "Pure HTTP enrichment via got-scraping — fast, low-memory, and zero headless browser overhead by default.",
+      "title": "Max concurrency",
+      "type": "integer",
+      "description": "Maximum number of stores analyzed concurrently.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 10
+    },
+    "requestTimeoutSecs": {
+      "title": "Request timeout (seconds)",
+      "type": "integer",
+      "description": "Timeout per HTTP request in seconds.",
+      "editor": "number",
+      "minimum": 5,
+      "maximum": 120,
+      "default": 20
+    },
+    "enableBrowserFallback": {
+      "title": "Enable enhanced browser-profile fallback",
+      "type": "boolean",
+      "description": "When enabled, retries blocked storefronts using alternate browser-profiled TLS/header signatures (stays pure HTTP by default without launching Chromium).",
+      "editor": "checkbox",
+      "default": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional Apify Proxy settings for stores with aggressive rate limiting or geo-blocking.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      }
+    }
+  }
+}
